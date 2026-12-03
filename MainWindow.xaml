@@ -1,0 +1,81 @@
+<Window x:Class="WingetUpdater.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Winget Updater" Icon="Assets/app-icon.ico" Height="720" Width="1280" MinHeight="620" MinWidth="980"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource WindowBackground}">
+    <Window.Resources>
+        <SolidColorBrush x:Key="WindowBackground" Color="#E2E2E2"/>
+        <SolidColorBrush x:Key="MainText" Color="#4A4A4A"/>
+        <SolidColorBrush x:Key="PanelBackground" Color="#050505"/>
+    </Window.Resources>
+    <Grid Margin="38,25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="105"/>
+            <RowDefinition Height="220"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header: settings control is anchored to the upper-right corner. -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="HeaderText" Grid.Column="0" Text="WINGET UPDATER" FontSize="39" FontWeight="Black"
+                       Foreground="{DynamicResource MainText}" VerticalAlignment="Top"/>
+            <Button x:Name="SettingsButton" Grid.Column="1" Content="⚙" FontSize="42" Width="68" Height="68"
+                    Background="#4A4A4A" Foreground="White" BorderThickness="0"
+                    HorizontalAlignment="Right" VerticalAlignment="Top"
+                    Click="SettingsButton_Click" Cursor="Hand"/>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="0,15,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,45,0">
+                <Button x:Name="CheckAndInstallButton" Style="{StaticResource ActionButton}"
+                        Content="INSTALL UPDATES" Click="CheckAndInstallButton_Click"/>
+                <TextBlock x:Name="CheckAndInstallDescription"
+                           Text="Checks for updates with WinGet and automatically installs available updates."
+                           TextWrapping="Wrap" Margin="10,14,0,0" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource MainText}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="20,0,20,0">
+                <Button x:Name="ClearButton" Style="{StaticResource ActionButton}"
+                        Content="CLEAR UPDATE LIST" Click="ClearButton_Click"/>
+                <TextBlock x:Name="ClearDescription"
+                           Text="Clears the latest check results, operation output, and the in-memory update list."
+                           TextWrapping="Wrap" Margin="10,14,0,0" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource MainText}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Margin="45,0,0,0">
+                <Button x:Name="WindowsUpdateButton" Style="{StaticResource ActionButton}"
+                        Background="{DynamicResource SuccessBrush}" Content="OPEN WINDOWS UPDATE"
+                        Click="WindowsUpdateButton_Click"/>
+                <TextBlock x:Name="WindowsDescription"
+                           Text="Opens the Windows Update page in Windows Settings."
+                           TextWrapping="Wrap" Margin="10,14,0,0" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource MainText}"/>
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="2" Background="{DynamicResource PanelBackground}" CornerRadius="18"
+                Padding="12" Margin="0,20,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="42"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock x:Name="LogTitle" Grid.Row="0" Text="Operations" Foreground="White"
+                           FontSize="17" VerticalAlignment="Center"/>
+                <TextBox x:Name="LogBox" Grid.Row="1" Background="Transparent" Foreground="White"
+                         BorderThickness="0" FontFamily="Consolas" FontSize="14" IsReadOnly="True"
+                         TextWrapping="NoWrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                         HorizontalScrollBarVisibility="Auto"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
